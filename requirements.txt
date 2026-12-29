@@ -1,0 +1,3 @@
+# Python dependencies for synthetic data generation and offline sample PDF scripts
+reportlab>=4.0
+matplotlib>=3.8

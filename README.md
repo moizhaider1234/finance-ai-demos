@@ -12,13 +12,20 @@ Seven demo builds for accounting firms and bookkeepers (US and UK). **All data i
 | 7 | AUDIT lead magnet | `07-audit-lead-magnet` | scoring + sample PDF |
 
 ## Honest status
-- **Import these:** `n8n-tested/*.json` are exports of the workflows that were built and run in a real n8n cloud instance (see `RESULTS.md`). Credentials, Sheet/Drive/folder IDs and email addresses were removed: replace every `PASTE_...`, `YOUR_...` and `...@example.com` value and attach your own credentials.
-- **AI step:** the tested workflows use n8n's built-in Google Gemini node (works on n8n AI credits, no API key). Per-project READMEs written earlier still mention OpenAI via HTTP; the Gemini version is what was tested.
-- **Not tested live:** HTML to PDF (needs a Gotenberg server n8n can reach), real form/webhook submissions, the multi-day waits.
-- Older per-project `workflow.json` files were removed because they were never run in n8n.
+- **Import these:** `n8n-tested/*.json` are exports of the workflows built and run in a real n8n cloud instance (see `RESULTS.md`). Credentials, Sheet/Drive/folder IDs and email addresses were removed: replace every `PASTE_...`, `YOUR_...` and `...@example.com` value and attach your own credentials.
+- **AI step:** all AI workflows use n8n's built-in Google Gemini node (`gemini-3-flash-preview` with `thinkingBudget: 0` to prevent output truncation; works on n8n AI credits, no API key required).
+- **Not tested live:** HTML to PDF (needs a Gotenberg server n8n can reach), real form/webhook submissions, and the multi-day waits.
+- **Offline verification:** run `node tools/check_workflows.js` to validate all 7 workflow JSONs, Code node syntax, and edge-case unit tests.
+
+## Production swap (demo stack -> firm stack)
+These demos use Google Drive, Sheets and Gmail so anyone can import and test them in minutes. For a live firm deployment, the same workflow patterns swap cleanly to:
+- **Google Drive ->** Dext / Hubdoc / SharePoint / Karbon document storage
+- **Google Sheets ->** Xero / QuickBooks Online API (or PostgreSQL / Airtable for ops logs)
+- **Gmail drafts ->** Firm email / Karbon / Slack approval queue
 
 ## Order
 Import and test 1, then 2, 3, 5, then 4, 6, 7. Record timings in `timing_log.csv`, a 1 to 2 minute screen recording each, screenshot the canvas.
 
-## Tools
-`tools/` regenerates the sample invoices (`make_invoices.py`) and bank data (`make_bank_data.py`).
+## Tools & setup
+- `node tools/check_workflows.js` validates all exported workflows and runs JS unit tests on key Code nodes.
+- `tools/make_invoices.py` and `tools/make_bank_data.py` regenerate the synthetic invoices and bank/ledger CSVs (`pip install -r requirements.txt`).

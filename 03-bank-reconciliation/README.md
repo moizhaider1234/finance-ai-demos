@@ -1,6 +1,7 @@
 # 03 - Bank reconciliation helper (DEMO BUILD)
 **Problem:** matching bank lines to ledger entries is slow, mostly because of timing differences and messy descriptions.
-**How it works:** upload `bank.csv` and `ledger.csv` via the n8n form. Deterministic code (`matcher.js`) matches on exact amount, a +/-3 day window and description similarity, assigning best pairs first. Pairs with competing candidates are flagged `review`. Unmatched bank lines get up to 3 candidate ledger entries; the LLM then proposes the most likely one with a one-line reason (e.g. fee deducted). The report lands in the `Reconciliation Report` tab. The LLM never auto-approves anything.
+**Workflow:** `../n8n-tested/03-bank-reconciliation.json`
+**How it works:** upload `bank.csv` and `ledger.csv` via the n8n form. Deterministic code (`matcher.js`) matches on exact amount, a +/-3 day window and description similarity, assigning best pairs first. Pairs with competing candidates are flagged `review`. Unmatched bank lines get up to 3 candidate ledger entries; if candidate exceptions exist, Gemini proposes the most likely match with a one-line reason (e.g. fee deducted) — otherwise the LLM step is skipped. The report lands in the `Reconciliation Report` tab. The LLM never auto-approves anything.
 **Test data:** 100 fake bank rows, 95 fake ledger rows, with planted traps: 4 same-amount pairs, 3 fee-difference exceptions, 12 bank-only items (fees, interest), 7 ledger-only items (outstanding cheques). Regenerate: `python tools/make_bank_data.py`.
 
 ## Reference result of the matching code (run `node test_matcher.js`)

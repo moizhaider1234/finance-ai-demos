@@ -1,7 +1,34 @@
-const fs=require('fs');const {reconcile}=require('./matcher.js');
-const parse=t=>{const [h,...r]=t.trim().split(/\r?\n/);const k=h.split(',');return r.map(l=>{const v=l.split(',');return Object.fromEntries(k.map((x,i)=>[x,v[i]]));});};
-const bank=parse(fs.readFileSync(__dirname+'/bank.csv','utf8')),ledger=parse(fs.readFileSync(__dirname+'/ledger.csv','utf8'));
-const truth=parse(fs.readFileSync(__dirname+'/ground_truth.csv','utf8'));
+const fs = require('fs');
+const { reconcile } = require('./matcher.js');
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+const parse = t => {
+  const [h, ...r] = t.trim().split(/\r?\n/);
+  const k = parseCsvLine(h);
+  return r.map(l => {
+    const v = parseCsvLine(l);
+    return Object.fromEntries(k.map((x, i) => [x, v[i]]));
+  });
+};
+const bank = parse(fs.readFileSync(__dirname + '/bank.csv', 'utf8'));
+const ledger = parse(fs.readFileSync(__dirname + '/ledger.csv', 'utf8'));
+const truth = parse(fs.readFileSync(__dirname + '/ground_truth.csv', 'utf8'));
 const t0=Date.now();const r=reconcile(bank,ledger);const ms=Date.now()-t0;
 const tm=Object.fromEntries(truth.map(t=>[t.bank_id,t]));
 let correct=0,wrong=0;
