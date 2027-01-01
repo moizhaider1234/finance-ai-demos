@@ -1,0 +1,71 @@
+{
+  "name": "08 - LinkedIn Demo Post Publisher (Manual Approval)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1a2c3d4-0001-4000-8000-000000000001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pick which demo launch post to publish (1 to 5)\nconst SELECTED_POST = 1;\n\nconst POSTS = {\n  1: `Demo build: an invoice ingestion & categorization workflow for accounting firms.\\n\\nMost bookkeepers hate two things about \"AI invoice tools\":\\n1. They hallucinate numbers.\\n2. They silently post mistakes into the ledger.\\n\\nSo I built a human-in-the-loop demo workflow in n8n on 20 synthetic invoices (10 US, 10 UK):\\n• Extracts vendor, date, subtotal, tax, total, and expense category\\n• Runs deterministic validation in code (checks subtotal + tax = total, flags malformed totals or low confidence)\\n• Routes anything uncertain straight to a human review queue instead of guessing\\n\\nLive test results on the 20 clean synthetic PDFs:\\n→ 20/20 extracted & categorized accurately\\n→ ~36 seconds end-to-end\\n→ 0 silent errors passed through\\n\\nBuilt in n8n + Gemini + JS validation, designed to swap cleanly into Dext, Hubdoc, Xero, or QuickBooks Online.\\n\\nCode & workflow JSON: https://github.com/moizhaider1234/finance-ai-demos\\n\\nWant a free 15-minute AI readiness checklist for your firm? DM me \"AUDIT\".`,\n  2: `Demo build: a bank reconciliation helper that never posts blindly.\\n\\nAccountants don't want AI auto-posting ambiguous bank transactions. They want the boring 85% cleared fast so they can focus on the 15% that actually need judgment.\\n\\nHere's how my demo workflow handles 100 synthetic bank & ledger transactions:\\n• Deterministic matching clears exact & clean matches automatically: 85/100 matched with 0 wrong matches\\n• The remaining 15 exceptions (like a fee-short client payment) go straight to a review queue\\n• For each exception, the AI suggests the likely ledger entry and explanation—and waits for a human to approve\\n\\nFull n8n workflow JSON & unit tests: https://github.com/moizhaider1234/finance-ai-demos\\n\\nDM me \"AUDIT\" for a free 15-minute AI readiness checklist for your practice.`,\n  3: `Demo build: automated overdue invoice chasing that never embarrasses you in front of a client.\\n\\nNobody wants a bot firing off an aggressive email to a VIP client who already paid yesterday.\\n\\nSo I built a draft-first n8n workflow on synthetic receivables data:\\n• Assigns follow-up tiers (gentle reminder → firm follow-up → final escalation)\\n• Adapts wording automatically for US and UK clients\\n• Creates Gmail drafts instead of auto-sending (live test generated 8 tiered drafts from 12 sample invoices)\\n\\nOpen-source demo repo: https://github.com/moizhaider1234/finance-ai-demos\\n\\nDM me \"AUDIT\" for a free 15-minute AI readiness checklist.`,\n  4: `Demo build: a firm SOP & client FAQ assistant that knows when to shut up.\\n\\nIn this n8n demo build, the assistant is built around strict guardrails:\\n• Answers ONLY from your firm's uploaded SOPs and FAQ documents, citing the source\\n• Refuses tax-advice questions automatically\\n• Escalates unclear or out-of-scope questions straight to a human team member\\n\\nOpen-source workflow JSON: https://github.com/moizhaider1234/finance-ai-demos\\n\\nDM me \"AUDIT\" for a free 15-minute AI readiness checklist.`,\n  5: `Demo build: I automated my own \"DM me AUDIT\" offer end-to-end.\\n\\nInstead of a static PDF checklist nobody finishes, I built a 7-question AI readiness workflow in n8n:\\n• Prospect answers 7 quick questions about invoice volume, reconciliation bottlenecks, onboarding, and tooling\\n• Deterministic JS scoring ranks top automation wins (0–100 score + priority tier)\\n• Generates a personalized checklist report, emails the summary, and logs the lead cleanly\\n\\nOpen-source demo repo: https://github.com/moizhaider1234/finance-ai-demos\\n\\nRun an accounting or bookkeeping firm? DM me \"AUDIT\".`\n};\n\nconst text = POSTS[SELECTED_POST];\nif (!text) throw new Error(`Invalid SELECTED_POST: ${SELECTED_POST}`);\nreturn [{ json: { post_number: SELECTED_POST, text } }];"
+      },
+      "id": "b1a2c3d4-0002-4000-8000-000000000002",
+      "name": "Select Demo Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "person": "YOUR_LINKEDIN_PERSON_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "b1a2c3d4-0003-4000-8000-000000000003",
+      "name": "Create LinkedIn Post",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Select Demo Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Demo Post": {
+      "main": [
+        [
+          {
+            "node": "Create LinkedIn Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
