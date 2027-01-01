@@ -48,9 +48,9 @@ What I build:
 → SOP & client FAQ assistants grounded strictly in your firm's documents (refuses tax advice & escalates edge cases)
 → Automated monthly P&L summaries & client reports
 
-I'm a solo builder with a CS degree and backend/API engineering background—not a bloated agency. Every workflow is built so your team stays in control, with approval drafts, exception queues, and clean integrations into stacks like Xero, QuickBooks Online, Dext/Hubdoc, Google Workspace, Karbon, and Slack.
+Backed by a CS degree and production backend/API engineering experience, every workflow is engineered so your team stays in control—with approval drafts, exception queues, and clean integrations into stacks like Xero, QuickBooks Online, Dext/Hubdoc, Google Workspace, Karbon, and Slack.
 
-Want to see how the builds actually work? Check out my 7 open-source demo workflows in the Featured section (built on synthetic data with n8n, LLMs, Python, and JavaScript).
+Want to see how our builds actually work? Check out the 7 open-source demo workflows in the Featured section (built on synthetic data with n8n, LLMs, Python, and JavaScript).
 
 Running an accounting or finance practice and want to spot your highest-ROI automation wins? DM me "AUDIT" and I'll send you a free 15-minute AI readiness checklist.
 ```
@@ -72,11 +72,11 @@ Running an accounting or finance practice and want to spot your highest-ROI auto
 
 ### Role 1 — ADD AT THE TOP (New Current Role)
 - **Title:** `Founder — AI Workflow Automation`
-- **Company:** `Independent` (or your studio/brand name)
+- **Company:** `[Your Company Name]` *(link to the LinkedIn Company Page you create)*
 - **Dates:** `January 2026 – Present`
 - **Description:**
 ```text
-Building custom, human-in-the-loop AI and API automation systems for US and UK accounting firms, bookkeepers, and finance-adjacent small businesses using n8n, LLMs (Gemini/OpenAI), Python, and JavaScript.
+Leading custom, human-in-the-loop AI and API automation builds for US and UK accounting firms, bookkeepers, and finance-adjacent businesses using n8n, LLMs (Gemini/OpenAI), Python, and JavaScript.
 
 • Built and open-sourced 7 end-to-end demo workflows on synthetic firm data (github.com/moizhaider1234/finance-ai-demos): invoice PDF extraction & categorization, tiered overdue invoice chasing, bank reconciliation exception matching, automated client onboarding, document-grounded SOP/FAQ assistant, monthly P&L report generator, and an automated AUDIT lead-scoring workflow.
 • Engineered every workflow with strict financial guardrails—human approval drafts, exception review queues, deterministic math validation, and clean swap paths from Google Workspace to Xero, QuickBooks Online, Dext/Hubdoc, and Karbon/Slack.
