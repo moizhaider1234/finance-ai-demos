@@ -1,0 +1,102 @@
+name: LinkedIn Scheduled Demo Posts (Numilar)
+
+on:
+  schedule:
+    # All times are 14:00 UTC = 7:00 PM PKT / 2:00 PM GMT / 9:00 AM EST
+    - cron: '0 14 5 1 *'   # Tue, Jan 5, 2027  -> POST_2 (Bank Reconciliation Video)
+    - cron: '0 14 7 1 *'   # Thu, Jan 7, 2027  -> POST_3 (Overdue Chaser 5-Slide Carousel)
+    - cron: '0 14 12 1 *'  # Tue, Jan 12, 2027 -> POST_4 (SOP & FAQ Assistant Video)
+    - cron: '0 14 14 1 *'  # Thu, Jan 14, 2027 -> POST_5 (AUDIT Lead Magnet 5-Slide Carousel)
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Which post to publish'
+        required: true
+        type: choice
+        options:
+          - POST_2
+          - POST_3
+          - POST_4
+          - POST_5
+      dry_run:
+        description: 'Dry run (preview without publishing to LinkedIn)'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Determine post & media for this run
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            POST_ID="${{ inputs.post_id }}"
+            DRY_FLAG=""
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              DRY_FLAG="--dry-run"
+            fi
+          else
+            YEAR=$(date -u +%Y)
+            if [ "$YEAR" != "2027" ]; then
+              echo "Skipping: scheduled campaign is for January 2027 only (current year=$YEAR)."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            CRON="${{ github.event.schedule }}"
+            case "$CRON" in
+              "0 14 5 1 *")  POST_ID="POST_2" ;;
+              "0 14 7 1 *")  POST_ID="POST_3" ;;
+              "0 14 12 1 *") POST_ID="POST_4" ;;
+              "0 14 14 1 *") POST_ID="POST_5" ;;
+              *)
+                echo "Unknown cron schedule: $CRON"
+                exit 1
+                ;;
+            esac
+            DRY_FLAG=""
+          fi
+
+          case "$POST_ID" in
+            POST_2)
+              MEDIA_ARGS='--video assets/videos/03-bank-reconciliation-demo.mp4 --doc-title "Bank Reconciliation Helper (n8n AI Demo)"'
+              ;;
+            POST_3)
+              MEDIA_ARGS='--document assets/carousels/post3-overdue-chaser-carousel.pdf --doc-title "Draft-First Overdue Invoice Chaser (US & UK n8n Demo)"'
+              ;;
+            POST_4)
+              MEDIA_ARGS='--video assets/videos/05-sop-faq-assistant-demo.mp4 --doc-title "SOP & Client FAQ Assistant With Guardrails (n8n Demo)"'
+              ;;
+            POST_5)
+              MEDIA_ARGS='--document assets/carousels/post5-audit-lead-magnet-carousel.pdf --doc-title "Automated AUDIT AI Readiness Lead Magnet (n8n Demo)"'
+              ;;
+          esac
+
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "post_id=$POST_ID" >> "$GITHUB_OUTPUT"
+          echo "media_args=$MEDIA_ARGS" >> "$GITHUB_OUTPUT"
+          echo "dry_flag=$DRY_FLAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to LinkedIn
+        if: steps.pick.outputs.skip != 'true'
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: urn:li:person:CXL16YKRlt
+        run: |
+          if [ -z "$LINKEDIN_ACCESS_TOKEN" ] && [ -z "${{ steps.pick.outputs.dry_flag }}" ]; then
+            echo "Error: Add LINKEDIN_ACCESS_TOKEN under Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          eval node tools/post_to_linkedin.mjs --post "${{ steps.pick.outputs.post_id }}" ${{ steps.pick.outputs.media_args }} ${{ steps.pick.outputs.dry_flag }}
