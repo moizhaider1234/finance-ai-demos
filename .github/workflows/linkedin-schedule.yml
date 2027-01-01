@@ -44,10 +44,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             POST_ID="${{ inputs.post_id }}"
-            DRY_FLAG=""
-            if [ "${{ inputs.dry_run }}" = "true" ]; then
-              DRY_FLAG="--dry-run"
-            fi
+            DRY_RUN="${{ inputs.dry_run }}"
           else
             YEAR=$(date -u +%Y)
             if [ "$YEAR" != "2027" ]; then
@@ -66,37 +63,55 @@ jobs:
                 exit 1
                 ;;
             esac
-            DRY_FLAG=""
+            DRY_RUN="false"
           fi
 
           case "$POST_ID" in
             POST_2)
-              MEDIA_ARGS='--video assets/videos/03-bank-reconciliation-demo.mp4 --doc-title "Bank Reconciliation Helper (n8n AI Demo)"'
+              MEDIA_FLAG="--video"
+              MEDIA_PATH="assets/videos/03-bank-reconciliation-demo.mp4"
+              DOC_TITLE="Bank Reconciliation Helper (n8n AI Demo)"
               ;;
             POST_3)
-              MEDIA_ARGS='--document assets/carousels/post3-overdue-chaser-carousel.pdf --doc-title "Draft-First Overdue Invoice Chaser (US & UK n8n Demo)"'
+              MEDIA_FLAG="--document"
+              MEDIA_PATH="assets/carousels/post3-overdue-chaser-carousel.pdf"
+              DOC_TITLE="Draft-First Overdue Invoice Chaser (US & UK n8n Demo)"
               ;;
             POST_4)
-              MEDIA_ARGS='--video assets/videos/05-sop-faq-assistant-demo.mp4 --doc-title "SOP & Client FAQ Assistant With Guardrails (n8n Demo)"'
+              MEDIA_FLAG="--video"
+              MEDIA_PATH="assets/videos/05-sop-faq-assistant-demo.mp4"
+              DOC_TITLE="SOP & Client FAQ Assistant With Guardrails (n8n Demo)"
               ;;
             POST_5)
-              MEDIA_ARGS='--document assets/carousels/post5-audit-lead-magnet-carousel.pdf --doc-title "Automated AUDIT AI Readiness Lead Magnet (n8n Demo)"'
+              MEDIA_FLAG="--document"
+              MEDIA_PATH="assets/carousels/post5-audit-lead-magnet-carousel.pdf"
+              DOC_TITLE="Automated AUDIT AI Readiness Lead Magnet (n8n Demo)"
               ;;
           esac
 
           echo "skip=false" >> "$GITHUB_OUTPUT"
           echo "post_id=$POST_ID" >> "$GITHUB_OUTPUT"
-          echo "media_args=$MEDIA_ARGS" >> "$GITHUB_OUTPUT"
-          echo "dry_flag=$DRY_FLAG" >> "$GITHUB_OUTPUT"
+          echo "media_flag=$MEDIA_FLAG" >> "$GITHUB_OUTPUT"
+          echo "media_path=$MEDIA_PATH" >> "$GITHUB_OUTPUT"
+          echo "doc_title=$DOC_TITLE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
       - name: Publish to LinkedIn
         if: steps.pick.outputs.skip != 'true'
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_AUTHOR_URN: urn:li:person:CXL16YKRlt
+          POST_ID: ${{ steps.pick.outputs.post_id }}
+          MEDIA_FLAG: ${{ steps.pick.outputs.media_flag }}
+          MEDIA_PATH: ${{ steps.pick.outputs.media_path }}
+          DOC_TITLE: ${{ steps.pick.outputs.doc_title }}
+          DRY_RUN: ${{ steps.pick.outputs.dry_run }}
         run: |
-          if [ -z "$LINKEDIN_ACCESS_TOKEN" ] && [ -z "${{ steps.pick.outputs.dry_flag }}" ]; then
+          ARGS=(tools/post_to_linkedin.mjs --post "$POST_ID" "$MEDIA_FLAG" "$MEDIA_PATH" --doc-title "$DOC_TITLE")
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          elif [ -z "$LINKEDIN_ACCESS_TOKEN" ]; then
             echo "Error: Add LINKEDIN_ACCESS_TOKEN under Repository Settings -> Secrets and variables -> Actions."
             exit 1
           fi
-          eval node tools/post_to_linkedin.mjs --post "${{ steps.pick.outputs.post_id }}" ${{ steps.pick.outputs.media_args }} ${{ steps.pick.outputs.dry_flag }}
+          node "${ARGS[@]}"
