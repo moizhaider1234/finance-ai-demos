@@ -1,8 +1,8 @@
-![AI Workflows for Accounting & Bookkeeping Firms](assets/linkedin-banner.png)
+![Numilar — AI Workflows for Accounting & Bookkeeping Firms](assets/linkedin-banner.png)
 
-# Finance AI Automation Demos (n8n) — Moiz Haider
+# Numilar — Finance AI Automation Demos (n8n)
 
-Seven working, **human-in-the-loop** AI automation demos built for US and UK accounting firms, bookkeepers, and finance-adjacent small businesses.
+Seven working, **human-in-the-loop** AI automation demos engineered at **Numilar** (by Moiz Haider) for US and UK accounting firms, bookkeepers, and finance-adjacent businesses.
 
 > **Transparency note:** All data in this repository is synthetic. These are working demo builds designed to demonstrate architecture, guardrails, and reliability—not client results.
 
