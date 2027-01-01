@@ -4,9 +4,10 @@ Everything here is ready to copy-paste onto **`https://www.linkedin.com/in/moiz-
 
 ---
 
-## 1. LinkedIn Banner (`1584 × 396` px)
-- Upload [`assets/linkedin-banner.png`](assets/linkedin-banner.png) directly as your LinkedIn background photo.
-- The text sits cleanly in the center-right safe zone so your circular profile photo will not overlap it on desktop or mobile.
+## 1. Numilar Brand Assets (Ready to Upload)
+- **Personal Profile Banner (`1584 × 396`):** [`assets/linkedin-banner.png`](assets/linkedin-banner.png)
+- **Company Page Logo (`512 × 512`):** [`assets/numilar-logo.png`](assets/numilar-logo.png)
+- **Company Page Cover (`1128 × 191`):** [`assets/numilar-company-banner.png`](assets/numilar-company-banner.png)
 
 ---
 
@@ -14,12 +15,12 @@ Everything here is ready to copy-paste onto **`https://www.linkedin.com/in/moiz-
 
 **Primary (Recommended — sharpest for accounting & bookkeeping firms):**
 ```text
-AI Workflow Automation for Accounting & Bookkeeping Firms | Backend Engineer | n8n · APIs · LLMs
+Founder at Numilar | AI Workflow Automation for Accounting & Bookkeeping Firms | n8n · APIs · LLMs
 ```
 
 **Alternative (broader finance & SMB):**
 ```text
-Backend Engineer Building AI Automation for Finance & Small Businesses | n8n · APIs · Human-in-the-Loop Workflows
+Founder, Numilar | Backend Engineer Building AI Automation for Finance & Accounting Firms | n8n · APIs · LLMs
 ```
 
 ---
@@ -35,12 +36,12 @@ Backend Engineer Building AI Automation for Finance & Small Businesses | n8n · 
 ```text
 Most small accounting firms and finance teams lose hours every week to repetitive back-office work—chasing overdue invoices, keying in PDFs, matching bank exceptions, and answering the same client questions.
 
-I'm a backend engineer building practical, human-in-the-loop AI workflows for:
+At Numilar, we engineer practical, human-in-the-loop AI workflows for:
 • Accounting firms & bookkeepers
 • Financial advisors & insurance agencies
 • Small businesses with repetitive back-office operations
 
-What I build:
+What we build:
 → Invoice ingestion & categorization (flags low-confidence or mismatched entries for human review)
 → Tiered overdue invoice follow-up drafts (US & UK wording, ready for 1-click approval)
 → Bank reconciliation helpers that match clean transactions and queue exceptions for review
@@ -48,9 +49,9 @@ What I build:
 → SOP & client FAQ assistants grounded strictly in your firm's documents (refuses tax advice & escalates edge cases)
 → Automated monthly P&L summaries & client reports
 
-Backed by a CS degree and production backend/API engineering experience, every workflow is engineered so your team stays in control—with approval drafts, exception queues, and clean integrations into stacks like Xero, QuickBooks Online, Dext/Hubdoc, Google Workspace, Karbon, and Slack.
+Backed by a CS degree and production backend/API engineering experience, every workflow is built so your team stays in control—with approval drafts, exception queues, and clean integrations into stacks like Xero, QuickBooks Online, Dext/Hubdoc, Google Workspace, Karbon, and Slack.
 
-Want to see how our builds actually work? Check out the 7 open-source demo workflows in the Featured section (built on synthetic data with n8n, LLMs, Python, and JavaScript).
+Want to see how our builds actually work? Check out our 7 open-source demo workflows in the Featured section (built on synthetic data with n8n, LLMs, Python, and JavaScript).
 
 Running an accounting or finance practice and want to spot your highest-ROI automation wins? DM me "AUDIT" and I'll send you a free 15-minute AI readiness checklist.
 ```
@@ -71,8 +72,8 @@ Running an accounting or finance practice and want to spot your highest-ROI auto
 ## 6. Experience Section (Copy-Paste Rewrites)
 
 ### Role 1 — ADD AT THE TOP (New Current Role)
-- **Title:** `Founder — AI Workflow Automation`
-- **Company:** `[Your Company Name]` *(link to the LinkedIn Company Page you create)*
+- **Title:** `Founder`
+- **Company:** `Numilar` *(link to your new Numilar LinkedIn Company Page)*
 - **Dates:** `January 2026 – Present`
 - **Description:**
 ```text
